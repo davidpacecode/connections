@@ -23,10 +23,10 @@
       <wa-badge style="font-size: var(--wa-font-size-m); background-color: var(--wa-color-<%= grouping.color %>-90);">
         <%= grouping.color.titleize %></wa-badge>
       <span><%= grouping.common_thread %></span>
-      <span><%= grouping.word_1 %></span>
-      <span><%= grouping.word_2 %></span>
-      <span><%= grouping.word_3 %></span>
-      <span><%= grouping.word_4 %></span>
+      <%= form.text_field :words, multiple: true, id: nil, data: { selection_target: "word_input" } %>
+      <%= form.text_field :words, multiple: true, id: nil, data: { selection_target: "word_input" } %>
+      <%= form.text_field :words, multiple: true, id: nil, data: { selection_target: "word_input" } %>
+      <%= form.text_field :words, multiple: true, id: nil, data: { selection_target: "word_input" } %>
       <div>
         <%= link_to "Edit", edit_puzzle_grouping_path(@puzzle, grouping), class: "wa-link-plain wa-body-m wa-font-weight-bold" %>
       </div>
