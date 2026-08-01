@@ -14,7 +14,7 @@ class Puzzle < ApplicationRecord
     words = []
     self.groupings.each do |grouping|
       4.times do |i|
-        words << words[i]
+        words << grouping.words[i]
       end
     end
     words.shuffle
