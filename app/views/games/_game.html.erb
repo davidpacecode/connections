@@ -41,4 +41,16 @@
       <%= form.hidden_field :words, multiple: true, id: nil, data: { selection_target: "word_input" } %>
     </div>
   <% end %>
+
+  <div class="wa-stack wa-align-items-center">
+    <% game.puzzle.groupings.each do |grouping| %>
+      <div class="wa-grid" style="grid-template-columns: repeat(6, 200px);">
+        <span class="wa-font-weight-bold">Grouping:</span>
+        <span><%= grouping.color.titleize %></span>
+        <% grouping.words.each do |word| %>
+          <span><%= word %></span>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
 </div>
