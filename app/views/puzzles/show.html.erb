@@ -23,10 +23,9 @@
       <wa-badge style="font-size: var(--wa-font-size-m); background-color: var(--wa-color-<%= grouping.color %>-90);">
         <%= grouping.color.titleize %></wa-badge>
       <span><%= grouping.common_thread %></span>
-      <%= form.text_field :words, multiple: true, id: nil, data: { selection_target: "word_input" } %>
-      <%= form.text_field :words, multiple: true, id: nil, data: { selection_target: "word_input" } %>
-      <%= form.text_field :words, multiple: true, id: nil, data: { selection_target: "word_input" } %>
-      <%= form.text_field :words, multiple: true, id: nil, data: { selection_target: "word_input" } %>
+      <% grouping.words&.each do |word| %>
+        <span><%= word != "" ? word : "" %></span>
+      <% end %>
       <div>
         <%= link_to "Edit", edit_puzzle_grouping_path(@puzzle, grouping), class: "wa-link-plain wa-body-m wa-font-weight-bold" %>
       </div>

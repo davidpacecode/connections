@@ -2,14 +2,10 @@
   <%= grouping.color.titleize %></wa-badge>
 <wa-input name="grouping[common_thread]" value="<%= grouping.common_thread %>"
   form="<%= "edit_#{@puzzle.id}_#{grouping.id}" %>" size="s" style="width: 25ch;"></wa-input>
-<wa-input name="grouping[word_1]" value="<%= grouping.word_1 %>"
-  form="<%= "edit_#{@puzzle.id}_#{grouping.id}" %>" size="s" style="width: 20ch;"></wa-input>
-<wa-input name="grouping[word_2]" value="<%= grouping.word_2 %>"
-  form="<%= "edit_#{@puzzle.id}_#{grouping.id}" %>" size="s" style="width: 20ch;"></wa-input>
-<wa-input name="grouping[word_3]" value="<%= grouping.word_3 %>"
-  form="<%= "edit_#{@puzzle.id}_#{grouping.id}" %>" size="s" style="width: 20ch;"></wa-input>
-<wa-input name="grouping[word_4]" value="<%= grouping.word_4 %>"
-  form="<%= "edit_#{@puzzle.id}_#{grouping.id}" %>" size="s" style="width: 20ch;"></wa-input>
+<% 4.times do |i| %>
+  <wa-input name="grouping[words][]" value="<%= grouping.words&.[](i) %>"
+    form="<%= "edit_#{@puzzle.id}_#{grouping.id}" %>" size="s" style="width: 20ch;"></wa-input>
+<% end %>
 <div>
   <%= submit_tag "Submit", form: "edit_#{@puzzle.id}_#{grouping.id}" %>
   <%= link_to "Nevermind", puzzle_path(@puzzle), class: "wa-font-weight-bold wa-body-m wa-link-plain" %>

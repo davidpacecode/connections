@@ -26,6 +26,7 @@ class Puzzle < ApplicationRecord
       Grouping.colors.keys.each do |color|
         grouping = self.groupings.create!
         grouping.color = color
+        grouping.words = ["", "", "", ""]
         grouping.save
       end
     end

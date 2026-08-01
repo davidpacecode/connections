@@ -29,40 +29,15 @@
       </div>
     </div>
 
-    <div class="wa-flank" style="--flank-size: 200px;">
-      <div>
-        <strong>Word 1:</strong>
+    <% [1..4].each do |i| %>
+      <div class="wa-flank" style="--flank-size: 200px;">
+        <div>
+          <strong>Word <%= i %>:</strong>
+        </div>
+        <div>
+          <%= grouping.words&.[](i) %>
+        </div>
       </div>
-      <div>
-        <%= grouping.word_1 %>
-      </div>
-    </div>
-
-    <div class="wa-flank" style="--flank-size: 200px;">
-      <div>
-        <strong>Word 2:</strong>
-      </div>
-      <div>
-        <%= grouping.word_2 %>
-      </div>
-    </div>
-
-    <div class="wa-flank" style="--flank-size: 200px;">
-      <div>
-        <strong>Word 3:</strong>
-      </div>
-      <div>
-        <%= grouping.word_3 %>
-      </div>
-    </div>
-
-    <div class="wa-flank" style="--flank-size: 200px;">
-      <div>
-        <strong>Word 4:</strong>
-      </div>
-      <div>
-        <%= grouping.word_4 %>
-      </div>
-    </div>
+    <% end %>
   </div>
 </div>
