@@ -49,19 +49,20 @@
         <% guess.words&.each do |word| %>
           <span><%= word %></span>
         <% end %>
-        <span><%= "?" %></span>
+        <span><%= "#{guess.grouping_id}" %></span>
       </div>
     <% end %>
   </div>
 
   <div class="wa-stack wa-align-items-center">
     <% game.puzzle.groupings.each do |grouping| %>
-      <div class="wa-grid" style="grid-template-columns: repeat(6, 200px);">
+      <div class="wa-grid" style="grid-template-columns: repeat(7, 200px);">
         <span class="wa-font-weight-bold">Grouping:</span>
         <span><%= grouping.color.titleize %></span>
         <% grouping.words.each do |word| %>
           <span><%= word %></span>
         <% end %>
+        <span><%= "#{grouping.id}" %></span>
       </div>
     <% end %>
   </div>
