@@ -19,10 +19,10 @@
     <div data-controller="selection" class="wa-stack wa-align-items-center">
       <span>Create groups of four!</span>
       <span>Correct guesses: <%= game.num_correct_guesses %></span>
-      <% game.correct_guesses.each do |guess| %>
-        <span><%= "#{guess.grouping.color.titleize} #{guess.grouping.common_thread.titleize}" %></span>
-      <% end %>
       <div class="wa-grid" style="grid-template-columns: repeat(4, 1fr);">
+        <% game.correct_guesses.each do |guess| %>
+          <span class="wa-span-grid" style="background-color: var(--wa-color-<%= guess.grouping.color %>); border-style: var(--wa-border-style); border-width: var(--wa-border-width-m);"><%= "#{guess.grouping.common_thread.titleize}" %></span>
+        <% end %>
         <% 16.times do |i| %>
           <div>
             <wa-card data-selection-target="card" data-action="click->selection#toggle_selection">
